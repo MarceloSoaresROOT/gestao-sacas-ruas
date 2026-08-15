@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { X, Download, Printer, FileSpreadsheet, CheckCircle2 } from 'lucide-react';
+import { X, Download, Printer, FileSpreadsheet } from 'lucide-react';
 
 export default function ExportModal({ isOpen, onClose, sacas, dayDate }) {
   if (!isOpen) return null;
@@ -8,16 +8,13 @@ export default function ExportModal({ isOpen, onClose, sacas, dayDate }) {
   const totalSacas = sacas.reduce((acc, curr) => acc + curr.quantidade, 0);
 
   const exportCSV = () => {
-    const headers = ['ID', 'Rua', 'Numero', 'Quantidade_Sacas', 'Categoria', 'Responsavel', 'Status', 'Observacoes', 'Data_Hora'];
+    const headers = ['ID', 'Rua', 'Identificador_Saca', 'Quantidade_Sacas', 'Anotado_Por', 'Data_Hora'];
     const rows = sacas.map(s => [
       s.id,
       `"${s.rua.replace(/"/g, '""')}"`,
-      `"${s.numero.replace(/"/g, '""')}"`,
+      `"${s.identificadorSaca.replace(/"/g, '""')}"`,
       s.quantidade,
-      `"${s.categoria.replace(/"/g, '""')}"`,
-      `"${s.responsavel.replace(/"/g, '""')}"`,
-      `"${s.status.replace(/"/g, '""')}"`,
-      `"${(s.observacao || '').replace(/"/g, '""')}"`,
+      `"${s.anotadoPor.replace(/"/g, '""')}"`,
       s.updatedAt || s.createdAt
     ]);
 
@@ -39,7 +36,7 @@ export default function ExportModal({ isOpen, onClose, sacas, dayDate }) {
 
   return (
     <div className="modal-overlay">
-      <div className="glass-panel" style={{ width: '100%', maxWidth: '600px', padding: '28px', position: 'relative' }}>
+      <div className="glass-panel" style={{ width: '100%', maxWidth: '560px', padding: '28px', position: 'relative' }}>
         
         <button
           onClick={onClose}
@@ -71,12 +68,12 @@ export default function ExportModal({ isOpen, onClose, sacas, dayDate }) {
           <div>
             <h2 style={{ fontSize: '1.3rem', color: '#fff', margin: 0 }}>Exportar Relatório do Dia ({dayDate})</h2>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              Baixe os dados contabilizados de hoje para controle financeiro e logístico.
+              Baixe a planilha de sacas contabilizadas por rua e anotador.
             </p>
           </div>
         </div>
 
-        {/* Resumo da exportação */}
+        {/* Resumo */}
         <div style={{ 
           background: 'rgba(15, 23, 42, 0.8)', 
           padding: '16px', 
@@ -93,7 +90,7 @@ export default function ExportModal({ isOpen, onClose, sacas, dayDate }) {
             <strong style={{ color: '#fff' }}>{new Set(sacas.map(s => s.rua)).size} ruas</strong>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Volume Total de Sacas:</span>
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Total de Sacas Registradas:</span>
             <strong style={{ color: 'var(--accent-emerald)', fontSize: '1.1rem' }}>{totalSacas} sacas</strong>
           </div>
         </div>

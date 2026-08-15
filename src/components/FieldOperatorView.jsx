@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { Smartphone, Plus, MapPin, Hash, CheckCircle2, Clock, User, PlusCircle } from 'lucide-react';
+import { Smartphone, MapPin, Tag, User, PlusCircle } from 'lucide-react';
 
 export default function FieldOperatorView({ sacas, onQuickUpdateQuantity, onOpenModal }) {
   const [selectedRua, setSelectedRua] = useState('todas');
@@ -14,7 +14,7 @@ export default function FieldOperatorView({ sacas, onQuickUpdateQuantity, onOpen
   return (
     <div style={{ marginBottom: '32px' }}>
       
-      {/* Header Banner for Field Mode */}
+      {/* Header Banner */}
       <div className="glass-panel" style={{ 
         padding: '16px 20px', 
         marginBottom: '20px', 
@@ -29,15 +29,15 @@ export default function FieldOperatorView({ sacas, onQuickUpdateQuantity, onOpen
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <Smartphone size={28} color="var(--accent-cyan)" />
           <div>
-            <h2 style={{ fontSize: '1.1rem', color: '#fff', margin: 0 }}>Modo Operador de Campo (Mobile)</h2>
+            <h2 style={{ fontSize: '1.1rem', color: '#fff', margin: 0 }}>Modo Rápido de Campo (Mobile)</h2>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              Toque rápido nos botões + e - para contar sacas casa por casa direto pelo celular.
+              Toque rápido nos botões + e - para ajustar as sacas de cada rua direto pelo celular.
             </p>
           </div>
         </div>
 
         <button onClick={() => onOpenModal(null)} className="btn btn-primary btn-sm">
-          <PlusCircle size={18} /> Novo Ponto de Rua
+          <PlusCircle size={18} /> Nova Saca
         </button>
       </div>
 
@@ -62,31 +62,26 @@ export default function FieldOperatorView({ sacas, onQuickUpdateQuantity, onOpen
         ))}
       </div>
 
-      {/* Grid of House Cards */}
+      {/* Touch Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
         {sacasExibidas.map(item => (
           <div key={item.id} className="glass-panel" style={{ padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <MapPin size={14} color="var(--accent-primary)" /> {item.rua}
-                </span>
-                <span className={`badge ${item.status === 'Recolhido / Armazenado' ? 'badge-recolhido' : 'badge-pendente'}`}>
-                  {item.status === 'Recolhido / Armazenado' ? 'Recolhido' : 'Pendente'}
-                </span>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '8px' }}>
+                <MapPin size={14} color="var(--accent-primary)" /> {item.rua}
               </div>
 
-              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#fff', marginBottom: '12px' }}>
-                Nº {item.numero}
+              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#fff', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Tag size={20} color="var(--accent-cyan)" /> {item.identificadorSaca}
               </div>
 
               <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
-                Responsável: <strong style={{ color: '#e5e7eb' }}>{item.responsavel}</strong>
+                Anotado por: <strong style={{ color: '#e5e7eb' }}>{item.anotadoPor}</strong>
               </div>
             </div>
 
-            {/* Huge Touch Counter */}
+            {/* Big Counter */}
             <div style={{ 
               background: 'rgba(15, 23, 42, 0.9)', 
               borderRadius: '16px', 

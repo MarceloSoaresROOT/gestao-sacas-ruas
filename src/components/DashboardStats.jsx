@@ -1,94 +1,53 @@
 'use client';
 import React from 'react';
-import { Package, MapPin, CheckCircle, Clock, ShieldCheck, TrendingUp } from 'lucide-react';
+import { Package, MapPin, Tag } from 'lucide-react';
 
 export default function DashboardStats({ sacas }) {
   const totalSacas = sacas.reduce((acc, curr) => acc + (curr.quantidade || 0), 0);
-  
   const ruasUnicas = new Set(sacas.map(s => s.rua.trim().toLowerCase())).size;
-  
-  const sacasRecolhidas = sacas
-    .filter(s => s.status === 'Recolhido / Armazenado')
-    .reduce((acc, curr) => acc + (curr.quantidade || 0), 0);
-
-  const sacasPendentes = sacas
-    .filter(s => s.status === 'Pendente' || s.status === 'Em Trânsito')
-    .reduce((acc, curr) => acc + (curr.quantidade || 0), 0);
-
-  const taxaRecolhimento = totalSacas > 0 
-    ? Math.round((sacasRecolhidas / totalSacas) * 100) 
-    : 0;
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '24px' }}>
       
       {/* Total de Sacas */}
       <div className="glass-panel" style={{ padding: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL DE SACAS HOJE</span>
-          <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Package size={20} color="var(--accent-primary)" />
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Package size={22} color="var(--accent-primary)" />
           </div>
         </div>
-        <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#fff' }}>{totalSacas}</div>
+        <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#fff' }}>{totalSacas} <span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--text-muted)' }}>sacas</span></div>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-          Contabilizadas em tempo real
+          Soma de todas as sacas registradas
         </p>
       </div>
 
-      {/* Ruas Ativas */}
+      {/* Ruas Cadastradas */}
       <div className="glass-panel" style={{ padding: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>RUAS MONITORADAS</span>
-          <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(139, 92, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <MapPin size={20} color="var(--accent-purple)" />
+          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL DE RUAS</span>
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(139, 92, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <MapPin size={22} color="var(--accent-purple)" />
           </div>
         </div>
-        <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#fff' }}>{ruasUnicas}</div>
+        <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#fff' }}>{ruasUnicas} <span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--text-muted)' }}>ruas</span></div>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-          Com pontos de coleta ativos
+          Ruas ativas com contagem de sacas
         </p>
       </div>
 
-      {/* Recolhidas / Armazenadas */}
+      {/* Total de Registros / Sacas por Código */}
       <div className="glass-panel" style={{ padding: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>SACAS RECOLHIDAS</span>
-          <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <CheckCircle size={20} color="var(--accent-emerald)" />
+          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL DE REGISTROS</span>
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Tag size={22} color="var(--accent-emerald)" />
           </div>
         </div>
-        <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--accent-emerald)' }}>{sacasRecolhidas}</div>
+        <div style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--accent-emerald)' }}>{sacas.length} <span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--text-muted)' }}>lotes</span></div>
         <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-          {taxaRecolhimento}% do total do dia recolhido
-        </p>
-      </div>
-
-      {/* Sacas Pendentes */}
-      <div className="glass-panel" style={{ padding: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>PENDENTES / EM ROTA</span>
-          <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(245, 158, 11, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Clock size={20} color="var(--accent-amber)" />
-          </div>
-        </div>
-        <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--accent-amber)' }}>{sacasPendentes}</div>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-          Aguardando recolhimento final
-        </p>
-      </div>
-
-      {/* Perdas Evitadas */}
-      <div className="glass-panel" style={{ padding: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 600 }}>PERDAS EVITADAS</span>
-          <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(236, 72, 153, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <ShieldCheck size={20} color="var(--accent-pink)" />
-          </div>
-        </div>
-        <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--accent-pink)' }}>100%</div>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-          Controle exato por número de casa
+          Identificadores de sacas registrados
         </p>
       </div>
 

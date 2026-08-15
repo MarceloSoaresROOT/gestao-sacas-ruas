@@ -1,1 +1,1 @@
-{"version":1,"functions":{"/api/sacas":{},"/api/cron/reset":{},"/api/sacas/[id]":{}}}
+{"version":1,"functions":{"/api/cron/reset":{},"/api/sacas/[id]":{},"/api/sacas":{}}}

@@ -20,9 +20,9 @@ export async function POST(request) {
   try {
     const body = await request.json();
     
-    if (!body.rua || !body.numero) {
+    if (!body.rua || !body.identificadorSaca || !body.anotadoPor) {
       return NextResponse.json(
-        { success: false, error: 'Campos Rua e Número são obrigatórios' },
+        { success: false, error: 'Rua, Identificador da Saca e Nome do Responsável são obrigatórios' },
         { status: 400 }
       );
     }
@@ -38,7 +38,7 @@ export async function POST(request) {
   }
 }
 
-export async function DELETE(request) {
+export async function DELETE() {
   try {
     const result = await resetAllData24h();
     return NextResponse.json({ success: true, ...result });
