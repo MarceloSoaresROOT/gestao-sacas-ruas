@@ -80,7 +80,7 @@ export default function Header({
             </div>
           ) : (
             <button onClick={onOpenAuthModal} className="btn btn-secondary btn-sm">
-              <LogIn size={16} /> Entrar / Criar Conta
+              <LogIn size={16} /> Entrar
             </button>
           )}
 
@@ -109,12 +109,12 @@ export default function Header({
             </button>
           </div>
 
-          {/* Export button (Admin only warning / action) */}
+          {/* Export button */}
           <button onClick={onOpenExport} className="btn btn-secondary btn-sm" title="Exportar relatório CSV/PDF">
             <Download size={16} /> Relatório
           </button>
 
-          {/* New Saca button (Allowed for EVERYONE, including non-logged in users) */}
+          {/* New Saca button */}
           <button onClick={() => onOpenModal(null)} className="btn btn-primary btn-sm">
             <PlusCircle size={18} /> Anotar Saca
           </button>
