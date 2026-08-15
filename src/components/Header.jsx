@@ -1,14 +1,15 @@
 'use client';
 import React from 'react';
-import { Package, PlusCircle, Smartphone, LayoutDashboard, Cloud, Download, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { Package, PlusCircle, Smartphone, LayoutDashboard, Cloud, Download, LogIn, LogOut, Shield, User } from 'lucide-react';
 
 export default function Header({ 
+  currentUser,
+  onOpenAuthModal,
+  onLogout,
   viewMode, 
   setViewMode, 
   onOpenModal, 
-  onOpenExport, 
-  totalSacas,
-  onResetData
+  onOpenExport 
 }) {
   return (
     <header className="glass-panel" style={{ padding: '16px 24px', marginBottom: '24px' }}>
@@ -36,14 +37,53 @@ export default function Header({
               </span>
             </div>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-              Anotação & Controle de Sacas por Rua e Número • Reset 24h
+              Controle de Sacas por Rua e Número • Reset 24h
             </p>
           </div>
         </div>
 
-        {/* Action Controls & Navigation */}
+        {/* Auth User Profile & Actions */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           
+          {/* User Account Status Pill */}
+          {currentUser ? (
+            <div style={{ 
+              background: 'rgba(15, 23, 42, 0.9)', 
+              padding: '6px 14px', 
+              borderRadius: '9999px', 
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                {currentUser.role === 'admin' ? (
+                  <Shield size={16} color="var(--accent-amber)" />
+                ) : (
+                  <User size={16} color="var(--accent-emerald)" />
+                )}
+                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#fff' }}>
+                  {currentUser.nome}
+                </span>
+                <span className={`badge ${currentUser.role === 'admin' ? 'badge-pendente' : 'badge-recolhido'}`} style={{ fontSize: '0.65rem' }}>
+                  {currentUser.role === 'admin' ? 'ADMINISTRADOR' : 'OPERADOR'}
+                </span>
+              </div>
+
+              <button 
+                onClick={onLogout}
+                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                title="Sair da conta"
+              >
+                <LogOut size={16} color="var(--accent-rose)" />
+              </button>
+            </div>
+          ) : (
+            <button onClick={onOpenAuthModal} className="btn btn-secondary btn-sm">
+              <LogIn size={16} /> Entrar / Criar Conta
+            </button>
+          )}
+
           {/* Mode Selector */}
           <div style={{ 
             background: 'rgba(15, 23, 42, 0.8)', 
@@ -58,25 +98,25 @@ export default function Header({
               className={`btn btn-sm ${viewMode === 'dashboard' ? 'btn-primary' : 'btn-secondary'}`}
               style={{ border: 'none' }}
             >
-              <LayoutDashboard size={16} /> Visão Geral & Tabelas
+              <LayoutDashboard size={16} /> Tabela
             </button>
             <button
               onClick={() => setViewMode('field')}
               className={`btn btn-sm ${viewMode === 'field' ? 'btn-primary' : 'btn-secondary'}`}
               style={{ border: 'none' }}
             >
-              <Smartphone size={16} /> Modo Campo (Celular)
+              <Smartphone size={16} /> Modo Campo
             </button>
           </div>
 
-          {/* Export button */}
+          {/* Export button (Admin only warning / action) */}
           <button onClick={onOpenExport} className="btn btn-secondary btn-sm" title="Exportar relatório CSV/PDF">
             <Download size={16} /> Relatório
           </button>
 
-          {/* New Saca button */}
+          {/* New Saca button (Allowed for EVERYONE, including non-logged in users) */}
           <button onClick={() => onOpenModal(null)} className="btn btn-primary btn-sm">
-            <PlusCircle size={18} /> Nova Anotação
+            <PlusCircle size={18} /> Anotar Saca
           </button>
         </div>
 

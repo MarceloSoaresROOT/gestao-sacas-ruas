@@ -1,11 +1,18 @@
 'use client';
 import React, { useState } from 'react';
-import { Search, MapPin, Tag, User, Edit3, Trash2, Plus, Clock } from 'lucide-react';
+import { Search, MapPin, Tag, User, Edit3, Trash2, Plus, Clock, Lock } from 'lucide-react';
 
-export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuantity, onOpenModal }) {
+export default function StreetGrid({ 
+  sacas, 
+  currentUser,
+  onEdit, 
+  onDelete, 
+  onQuickUpdateQuantity, 
+  onOpenModal,
+  onOpenAuthModal 
+}) {
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Filtrar sacas
   const filteredSacas = sacas.filter(s => {
     const term = searchTerm.toLowerCase();
     return s.rua.toLowerCase().includes(term) ||
@@ -13,7 +20,6 @@ export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuant
            s.anotadoPor.toLowerCase().includes(term);
   });
 
-  // Agrupar por rua
   const sacasPorRua = filteredSacas.reduce((acc, saca) => {
     const ruaKey = saca.rua.trim();
     if (!acc[ruaKey]) {
@@ -30,6 +36,15 @@ export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuant
     } catch (e) {
       return '';
     }
+  };
+
+  const handleRestrictedAction = (actionCallback) => {
+    if (!currentUser) {
+      alert('Para editar ou apagar sacas, você precisa estar registrado em uma conta.');
+      onOpenAuthModal();
+      return;
+    }
+    actionCallback();
   };
 
   return (
@@ -49,6 +64,7 @@ export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuant
           />
         </div>
 
+        {/* Anyone can add sacas */}
         <button onClick={() => onOpenModal(null)} className="btn btn-primary">
           <Plus size={18} /> Anotar Nova Saca
         </button>
@@ -60,7 +76,7 @@ export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuant
           <MapPin size={48} color="var(--text-dim)" style={{ marginBottom: '12px' }} />
           <h3 style={{ fontSize: '1.2rem', color: '#fff', marginBottom: '8px' }}>Nenhuma saca registrada hoje</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '20px' }}>
-            {searchTerm ? 'Tente mudar os termos da busca.' : 'Cadastre as primeiras sacas da rua.'}
+            {searchTerm ? 'Tente mudar os termos da busca.' : 'Qualquer pessoa pode cadastrar a primeira saca da rua.'}
           </p>
           <button onClick={() => onOpenModal(null)} className="btn btn-primary">
             <Plus size={18} /> Cadastrar Registro
@@ -148,13 +164,13 @@ export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuant
                           </span>
                         </td>
 
-                        {/* Quantity with quick buttons */}
+                        {/* Quantity */}
                         <td>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <button
-                              onClick={() => onQuickUpdateQuantity(item.id, Math.max(0, item.quantidade - 1))}
+                              onClick={() => handleRestrictedAction(() => onQuickUpdateQuantity(item.id, Math.max(0, item.quantidade - 1)))}
                               className="counter-btn counter-btn-minus"
-                              title="Subtrair 1 saca"
+                              title="Subtrair 1 saca (requer conta)"
                             >
                               -
                             </button>
@@ -164,9 +180,9 @@ export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuant
                             </span>
 
                             <button
-                              onClick={() => onQuickUpdateQuantity(item.id, item.quantidade + 1)}
+                              onClick={() => handleRestrictedAction(() => onQuickUpdateQuantity(item.id, item.quantidade + 1))}
                               className="counter-btn counter-btn-plus"
-                              title="Adicionar 1 saca"
+                              title="Adicionar 1 saca (requer conta)"
                             >
                               +
                             </button>
@@ -187,22 +203,22 @@ export default function StreetGrid({ sacas, onEdit, onDelete, onQuickUpdateQuant
                           </span>
                         </td>
 
-                        {/* Actions */}
+                        {/* Actions (Restricted to logged-in accounts) */}
                         <td style={{ textAlign: 'right' }}>
                           <div style={{ display: 'inline-flex', gap: '8px' }}>
                             <button
-                              onClick={() => onEdit(item)}
+                              onClick={() => handleRestrictedAction(() => onEdit(item))}
                               className="btn btn-secondary btn-sm"
                               style={{ padding: '6px 12px' }}
-                              title="Editar este registro"
+                              title={currentUser ? "Editar este registro" : "Login necessário para editar"}
                             >
-                              <Edit3 size={14} /> Editar
+                              {currentUser ? <Edit3 size={14} /> : <Lock size={14} color="var(--accent-amber)" />} Editar
                             </button>
                             <button
-                              onClick={() => onDelete(item.id)}
+                              onClick={() => handleRestrictedAction(() => onDelete(item.id))}
                               className="btn btn-danger btn-sm"
                               style={{ padding: '6px 12px' }}
-                              title="Excluir este registro"
+                              title={currentUser ? "Excluir este registro" : "Login necessário para apagar"}
                             >
                               <Trash2 size={14} />
                             </button>

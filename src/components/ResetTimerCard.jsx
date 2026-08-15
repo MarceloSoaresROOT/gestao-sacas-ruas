@@ -1,8 +1,8 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { Timer, RefreshCw, Trash2, ShieldAlert, Sparkles } from 'lucide-react';
+import { Timer, Trash2, Sparkles, Shield } from 'lucide-react';
 
-export default function ResetTimerCard({ nextResetInSeconds, dayDate, onManualReset }) {
+export default function ResetTimerCard({ nextResetInSeconds, dayDate, onManualReset, currentUser }) {
   const [timeLeft, setTimeLeft] = useState(nextResetInSeconds || 86400);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function ResetTimerCard({ nextResetInSeconds, dayDate, onManualRe
               </span>
             </div>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px', maxWidth: '600px' }}>
-              Após 24 horas, o sistema zera automaticamente todas as anotações para liberar espaço no banco de dados e iniciar o controle do próximo dia sem resíduos antigos.
+              Após 24h, os dados do dia são limpos automaticamente para liberar espaço no banco.
             </p>
           </div>
         </div>
@@ -85,13 +85,15 @@ export default function ResetTimerCard({ nextResetInSeconds, dayDate, onManualRe
             </div>
           </div>
 
+          {/* Reset button - Restricted to Admin */}
           <button 
             onClick={onManualReset} 
             className="btn btn-secondary btn-sm"
             style={{ borderColor: 'rgba(244, 63, 94, 0.4)', color: '#fca5a5' }}
-            title="Limpar todos os dados do dia manualmente agora"
+            title={currentUser?.role === 'admin' ? "Zerar todos os dados do dia agora" : "Requer conta de Administrador"}
           >
-            <Trash2 size={16} color="var(--accent-rose)" /> Zerar Agora
+            <Trash2 size={16} color="var(--accent-rose)" /> 
+            Zerar Contador {currentUser?.role !== 'admin' && <Shield size={12} color="var(--accent-amber)" />}
           </button>
 
         </div>

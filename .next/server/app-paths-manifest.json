@@ -1,7 +1,7 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/api/sacas/route": "app/api/sacas/route.js",
   "/api/cron/reset/route": "app/api/cron/reset/route.js",
-  "/api/sacas/[id]/route": "app/api/sacas/[id]/route.js"
+  "/api/sacas/[id]/route": "app/api/sacas/[id]/route.js",
+  "/api/sacas/route": "app/api/sacas/route.js"
 }
